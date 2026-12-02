@@ -20,6 +20,7 @@ jobs:
     uses: ./.github/workflows/unit.yaml
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      inherit: true
 
   deploy:
     needs: [tests]
