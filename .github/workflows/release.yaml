@@ -12,6 +12,8 @@ permissions:
 
 env:
   PIP_ROOT_USER_ACTION: ignore
+  EARTHENGINE_SERVICE_ACCOUNT: ${{ secrets.EARTHENGINE_SERVICE_ACCOUNT }}
+  EARTHENGINE_PROJECT: ${{ secrets.EARTHENGINE_PROJECT }}
 
 jobs:
   tests:
