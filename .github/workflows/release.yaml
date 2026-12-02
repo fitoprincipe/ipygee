@@ -16,7 +16,8 @@ env:
 jobs:
   tests:
     uses: ./.github/workflows/unit.yaml
-    secrets: inherit
+    secrets:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   deploy:
     needs: [tests]

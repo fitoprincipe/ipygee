@@ -2,6 +2,9 @@ name: Unit tests
 
 on:
   workflow_call:
+    secrets:
+      CODECOV_TOKEN:
+        required: false
   push:
     branches:
       - main
@@ -88,6 +91,7 @@ jobs:
         with:
           name: coverage
       - name: codecov
+        if: ${{ secrets.CODECOV_TOKEN != '' }}
         uses: codecov/codecov-action@v4
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
