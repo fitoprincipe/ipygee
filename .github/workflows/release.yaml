@@ -1,8 +1,14 @@
 name: Upload Python Package
 
 on:
+  push:
+    tags:
+      - "v*"
   release:
     types: [created]
+
+permissions:
+  contents: write
 
 env:
   PIP_ROOT_USER_ACTION: ignore
@@ -10,6 +16,7 @@ env:
 jobs:
   tests:
     uses: ./.github/workflows/unit.yaml
+    secrets: inherit
 
   deploy:
     needs: [tests]
@@ -19,6 +26,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release view "${{ github.ref_name }}" ||
+          gh release create "${{ github.ref_name }}" --verify-tag
+          --generate-notes --title "${{ github.ref_name }}"
       - name: Install dependencies
         run: pip install twine build nox[uv]
       - name: update citation date
