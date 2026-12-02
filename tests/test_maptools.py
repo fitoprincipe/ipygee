@@ -10,8 +10,10 @@ def test_get_image_tile_complete_visparams(image_in_patagonia, data_regression):
     url = tile.pop("url")
     data_regression.check(tile)
     # check that URL is the expected format
-    print(url)
-    assert url.startswith("https://earthengine.googleapis.com/v1/projects/") and "/tiles/{z}/{x}/{y}" in url
+    assert (
+        url.startswith("https://earthengine.googleapis.com/v1/projects/")
+        and "/tiles/{z}/{x}/{y}" in url
+    )
 
 
 def test_get_image_tile_no_visparams(image_in_patagonia, data_regression):
@@ -20,5 +22,7 @@ def test_get_image_tile_no_visparams(image_in_patagonia, data_regression):
     url = tile.pop("url")
     data_regression.check(tile)
     # check that URL is the expected format
-    print(url)
-    assert url.startswith("https://earthengine.googleapis.com/v1/projects/") and "/tiles/{z}/{x}/{y}" in url
+    assert (
+        url.startswith("https://earthengine.googleapis.com/v1/projects/")
+        and "/tiles/{z}/{x}/{y}" in url
+    )
