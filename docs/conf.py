@@ -12,7 +12,7 @@ from datetime import datetime
 project = "ipygee"
 author = "Rodrigo Principe"
 copyright = f"2026-{datetime.now().year}, {author}"
-release = "0.0.0"
+release = "0.0.1"
 
 # -- General configuration -----------------------------------------------------
 extensions = [
