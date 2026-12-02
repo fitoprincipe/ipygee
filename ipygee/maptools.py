@@ -77,7 +77,11 @@ def getImageTile(
             bands = [bandnames[0], bandnames[1], bandnames[2]]
         return bands
 
-    raw_bands: Any = params.get("bands", default_bands(image))
+    raw_bands: Any = params.get("bands")
+    # not using .get default value to avoid calling default_bands unnecessarily
+    if raw_bands is None:
+        raw_bands = default_bands(image)
+
     bands: str | list[str]
     if isinstance(raw_bands, (str, list)):
         bands = raw_bands
@@ -119,16 +123,18 @@ def getImageTile(
             "uint32": (2**32) - 1,
             "int64": ((2**64) - 1) / 2,
         }
-        for band in bands:
-            ty = image.select([band]).getInfo()["bands"][0]["data_type"]
-            try:
-                themax = maxs[ty]
-            except KeyError:
-                themax = 1
+        types = image.select(bands).getInfo()["bands"]
+        for band_info in types:
+            ty = band_info["data_type"]
+            themax = ty.get("max")
+            if themax is None:
+                themax = maxs.get(ty, 1)
             proxy_maxs.append(themax)
         return proxy_maxs
 
-    themax: str = params.get("max", default_max(image, bands_list))
+    themax: Any | None = params.get("max")
+    if themax is None:
+        themax = default_max(image, bands_list)
 
     # if the passed max is a list or the max is computed by the default function
     # convert to the format required by GEE

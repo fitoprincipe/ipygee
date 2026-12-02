@@ -46,7 +46,9 @@ Homepage = "https://github.com/fitoprincipe/ipygee"
 test = [
   "pytest",
   "pytest-cov",
-  "pytest-deadfixtures"
+  "pytest-deadfixtures",
+  "pytest-regressions",
+  "pytest-gee>=0.6.0", # get the serialized regressions
 ]
 doc = [
   "sphinx>=6.2.1",
