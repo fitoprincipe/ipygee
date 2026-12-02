@@ -52,7 +52,7 @@ jobs:
       fail-fast: true
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.12"]
         include:
           - os: macos-latest # macos test
             python-version: "3.12"
