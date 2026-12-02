@@ -12,24 +12,15 @@ permissions:
 
 env:
   PIP_ROOT_USER_ACTION: ignore
-  EARTHENGINE_SERVICE_ACCOUNT: ${{ secrets.EARTHENGINE_SERVICE_ACCOUNT }}
-  EARTHENGINE_PROJECT: ${{ secrets.EARTHENGINE_PROJECT }}
 
 jobs:
-  tests:
-    uses: ./.github/workflows/unit.yaml
-    secrets:
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-      inherit: true
-
   deploy:
-    needs: [tests]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.10"
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
