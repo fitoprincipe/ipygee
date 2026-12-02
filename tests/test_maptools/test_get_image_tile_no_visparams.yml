@@ -1,0 +1,9 @@
+attribution: 'Map Data &copy; <a href="https://earthengine.google.com/">Google Earth
+  Engine</a> '
+opacity: null
+overlay: true
+show: true
+visParams:
+  bands: B1,B2,B3
+  max: 65535,65535,65535
+  min: '0'
