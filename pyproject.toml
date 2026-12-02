@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ipygee"
-version = "0.1.1"
+version = "0.1.2"
 description = "A set of tools for working with Google Earth Engine python API in jupyter notebooks "
 keywords = [
   "skeleton",
@@ -75,7 +75,7 @@ post-install-commands = ["pre-commit install"]
 [tool.commitizen]
 tag_format = "v$major.$minor.$patch$prerelease"
 update_changelog_on_bump = false
-version = "0.1.1"
+version = "0.1.2"
 version_files = [
     "pyproject.toml:version",
     "ipygee/__init__.py:__version__",
