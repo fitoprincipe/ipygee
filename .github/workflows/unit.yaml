@@ -5,6 +5,10 @@ on:
     secrets:
       CODECOV_TOKEN:
         required: false
+      EARTHENGINE_SERVICE_ACCOUNT:
+        required: true
+      EARTHENGINE_PROJECT:
+        required: true
   push:
     branches:
       - main
